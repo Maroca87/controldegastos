@@ -82,7 +82,17 @@ function endCalculatorDrag(event){if(calculatorDrag&&calculatorDrag.id===event.p
 calculatorDragHandle.addEventListener('pointerup',endCalculatorDrag);
 calculatorDragHandle.addEventListener('pointercancel',endCalculatorDrag);
 window.addEventListener('resize',()=>{if(calculatorPanel.hidden||!calculatorPanel.style.left)return;const left=Math.max(8,Math.min(window.innerWidth-calculatorPanel.offsetWidth-8,parseFloat(calculatorPanel.style.left)));const top=Math.max(8,Math.min(window.innerHeight-calculatorPanel.offsetHeight-8,parseFloat(calculatorPanel.style.top)));calculatorPanel.style.left=`${left}px`;calculatorPanel.style.top=`${top}px`;});if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-const installedApp=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;if(!installedApp){$('webNotice').hidden=false;$('lockScreen').hidden=true;$('app').hidden=true;}else if(!window.crypto?.subtle){$('lockMessage').textContent='La seguridad requiere una conexión HTTPS. Publica esta app con GitHub Pages para usarla.';$('unlockForm').hidden=true;}else showLock();
+const userAgent=navigator.userAgent||'';
+const appleMobile=/iPhone|iPod/i.test(userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const mobileDevice=appleMobile||/Android/i.test(userAgent);
+const installedApp=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+if(!mobileDevice||!installedApp){
+  $('webNotice').hidden=false;$('lockScreen').hidden=true;$('app').hidden=true;
+  if(!mobileDevice){$('webNoticeTitle').textContent='Solo para celular';$('webNoticeMessage').textContent='Cuenta Clara solo está disponible como app instalada en un celular. No se puede usar desde una computadora.';$('installNote').hidden=true;}
+  else if(/Android/i.test(userAgent)){$('webNoticeTitle').textContent='Abre la app instalada';$('webNoticeMessage').textContent='Cuenta Clara se usa desde su icono en la pantalla de inicio.';$('installLabel').textContent='En Android';$('installInstructions').textContent='Abre el menú del navegador y elige Instalar app o Añadir a pantalla de inicio.';}
+}else if(!window.crypto?.subtle){$('lockMessage').textContent='La seguridad requiere una conexión HTTPS. Publica esta app con GitHub Pages para usarla.';$('unlockForm').hidden=true;}else showLock();
+
+
 
 
 

@@ -3,7 +3,7 @@
 PWA minimalista para registrar compras con tarjeta, controlar su estado y consultar un historial reciente.
 
 ## Acceso
-La app funciona cuando se abre instalada desde el icono de inicio. Si se visita su URL en una pestaña normal, muestra instrucciones para añadirla a la pantalla de inicio de iPhone.
+La app funciona cuando se abre instalada desde el icono de inicio. En una computadora muestra un aviso de bloqueo. En el navegador del celular muestra cómo añadirla a la pantalla de inicio.
 
 ## Uso
 - **Por pagar** muestra las compras pendientes. Al marcarlas pagadas pasan al **Historial**.
@@ -19,3 +19,4 @@ La app funciona cuando se abre instalada desde el icono de inicio. Si se visita 
 
 ## Privacidad
 Los datos se guardan cifrados en el navegador de este dispositivo con una clave derivada del PIN. No se envían a un servidor. Si olvidas el PIN, los datos cifrados no se pueden recuperar. Usa **Exportar respaldo** y guarda el archivo en un lugar seguro.
+
